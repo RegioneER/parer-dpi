@@ -188,7 +188,7 @@ function populateGridS(data,extended){
 	};
 
 function formatResultsP(data){
-	var rows = Array();
+	var rows = new Array();
 	for (var i = 0; i < data.length; i++) {
 		var item = data[i];
 		rows.push([item.patientID,
@@ -204,7 +204,7 @@ function formatResultsP(data){
 
 function formatResultsS(data,extended){
 
-	var rows = Array();
+	var rows = new Array();
 	for (var i = 0; i < data.length; i++) {
 	var item = data[i];
 	if(extended){

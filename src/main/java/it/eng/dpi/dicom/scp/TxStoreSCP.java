@@ -23,7 +23,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.UUID;
 
-import org.apache.commons.io.IOUtils;
 import org.dcm4che2.data.BasicDicomObject;
 import org.dcm4che2.data.DicomObject;
 import org.dcm4che2.data.Tag;
@@ -338,17 +337,18 @@ public final class TxStoreSCP {
                         auditLog.append(" | TRASFERITE ");
 
                         if (contaMultiframe) {
-                            auditLog.append(studyBean.getTransferedImagesInStudy() + " (o "
-                                    + (studyBean.getNumImageNoFrame()
-                                            + studyBean.getNumFramesInStudy())
-                                    + " nel caso di conteggio con frame) (di "
-                                    + studyBean.getNumImagesInStudy() + ") IMMAGINI");
+                            auditLog.append(studyBean.getTransferedImagesInStudy()).append(" (o ")
+                                    .append(studyBean.getNumImageNoFrame())
+                                    .append(studyBean.getNumFramesInStudy())
+                                    .append(" nel caso di conteggio con frame) (di ")
+                                    .append(studyBean.getNumImagesInStudy()).append(") IMMAGINI");
                         } else {
-                            auditLog.append(studyBean.getTransferedImagesInStudy() + " (di "
-                                    + studyBean.getNumImagesInStudy() + ") IMMAGINI");
+                            auditLog.append(studyBean.getTransferedImagesInStudy()).append(" (di ")
+                                    .append(studyBean.getNumImagesInStudy()).append(") IMMAGINI");
                         }
-                        auditLog.append(" E " + studyBean.getTransferedSeriesInStudy() + " (di "
-                                + studyBean.getNumSeriesInStudy() + ") SERIE");
+                        auditLog.append(" E ").append(studyBean.getTransferedSeriesInStudy())
+                                .append(" (di ").append(studyBean.getNumSeriesInStudy())
+                                .append(") SERIE");
                         if (!commit) {
                             log.info("Lo studio " + study.getKey()
                                     + " non è stato trasferito correttamente e/o in modo completo, procedo al rollback ...");
@@ -356,7 +356,8 @@ public final class TxStoreSCP {
                         }
                     }
                     if (assBean.getException() != null) {
-                        auditLog.append(" | ECCEZIONE: " + assBean.getException().getMessage());
+                        auditLog.append(" | ECCEZIONE: ")
+                                .append(assBean.getException().getMessage());
                         commit = false;
                     }
                 }

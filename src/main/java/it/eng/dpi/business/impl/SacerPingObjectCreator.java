@@ -166,7 +166,7 @@ public class SacerPingObjectCreator implements DicomReaderInterface, StudyArchiv
                     datiSpecificiDICOM.getNumberStudyRelatedImages() + seriesDirFiles.length);
             for (File instance : seriesDirFiles) {
                 log.trace("Processo l'istanza " + instance);
-                sb.append(seriesDir.getName() + "/" + instance.getName());
+                sb.append(seriesDir.getName()).append("/").append(instance.getName());
                 sb.append(",");
                 sb.append(calculateHash(instance, false));
                 sb.append("\n");

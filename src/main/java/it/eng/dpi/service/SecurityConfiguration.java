@@ -100,6 +100,10 @@ public class SecurityConfiguration extends ParerSecurityConfiguration {
                     saml2.loginProcessingUrl("/saml/SSO/alias/{registrationId}");
                 }).logout(logout -> logout.logoutSuccessUrl("/Logout.html?operation=success"))
                 .saml2Logout(saml2 -> {
+                    // LogoutRequest dell'IdP (SLO avviato da un'altra applicazione): chiude la
+                    // sessione
+                    // locale e risponde all'IdP, che prosegue fino al post_logout_redirect_uri.
+                    saml2.logoutRequest().logoutUrl("/saml/SingleLogout/alias/{registrationId}");
                     saml2.logoutResponse().logoutUrl("/saml/SingleLogout/alias/{registrationId}");
                     saml2.logoutUrl("/logout");
                 });

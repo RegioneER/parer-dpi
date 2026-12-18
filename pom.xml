@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <artifactId>dpi</artifactId>
-    <version>5.0.0</version>
+    <version>5.1.0</version>
     <packaging>war</packaging>
     <name>Dpi Maven Webapp</name>
     <description>Progetto DPI</description>
@@ -9,13 +9,13 @@
     <parent>
         <groupId>it.eng.parer</groupId>
         <artifactId>parer-pom</artifactId>
-        <version>7.1.3</version>
+        <version>7.2.0</version>
     </parent>
 
-<scm>
-        <developerConnection>scm:git:https://github.com/RegioneER/parer-dpi.git</developerConnection>
-        <tag>dpi-5.0.0</tag>
-    </scm>
+  <scm>
+    <developerConnection>scm:git:https://github.com/RegioneER/parer-dpi.git</developerConnection>
+    <tag>dpi-5.0.0</tag>
+  </scm>
     <properties>
         <maven.build.timestamp.format>dd-MM-yyyy HH:mm</maven.build.timestamp.format>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -27,35 +27,35 @@
         <web.session-config.cookie-config.http-only>true</web.session-config.cookie-config.http-only>
         <web.session-config.cookie-config.secure>true</web.session-config.cookie-config.secure>    
         <!-- spagofat bom -->
-        <spagofat.version>7.1.4</spagofat.version>
+        <spagofat.version>7.9.0</spagofat.version>
         <!-- third party lib -->		
         <tomcat-servlet-api.version>9.0.30</tomcat-servlet-api.version>
         <dcm4che2-core.version>2.0.29</dcm4che2-core.version>
         <dcm4che2-net.version>2.0.29</dcm4che2-net.version>
-        <quartz.version>2.4.0</quartz.version>
-        <aspectj.version>1.9.24</aspectj.version>
+        <quartz.version>2.5.2</quartz.version>
+        <aspectj.version>1.9.25.1</aspectj.version>
         <cglib-nodep.version>3.3.0</cglib-nodep.version>    
-        <logback.version>1.5.18</logback.version>
-        <cxf-buildtools.version>4.1.1</cxf-buildtools.version>
+        <logback.version>1.5.32</logback.version>
+        <cxf-buildtools.version>4.1.3</cxf-buildtools.version>
     </properties>
 
-<distributionManagement>
-        <repository>
-          <id>github</id>
-          <url>https://maven.pkg.github.com/RegioneER/parer-dpi</url>
-        </repository>      
-    </distributionManagement>
+  <distributionManagement>
+    <repository>
+      <id>github</id>
+      <url>https://maven.pkg.github.com/RegioneER/parer-dpi</url>
+    </repository>
+  </distributionManagement>
 
-<repositories>
-        <repository>
-            <id>github</id>
-            <url>https://maven.pkg.github.com/RegioneER/parer-framework-parerpom</url>           
-        </repository>
-        <repository>
-            <id>dcm4che</id>
-            <url>https://www.dcm4che.org/maven2</url>           
-        </repository>                     
-     </repositories>
+  <repositories>
+    <repository>
+      <id>github</id>
+      <url>https://maven.pkg.github.com/RegioneER/parer-framework-parerpom</url>
+    </repository>
+    <repository>
+      <id>dcm4che</id>
+      <url>https://www.dcm4che.org/maven2</url>
+    </repository>
+  </repositories>
 
 
     <dependencyManagement>
@@ -492,8 +492,13 @@
             <artifactId>jaxws-rt</artifactId>
             <version>2.3.5</version>
         </dependency>
-        
-        <!-- Unit Test -->
+
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jaxb-api</artifactId>
+		</dependency>
+
+		<!-- Unit Test -->
 		<dependency>
 		    <groupId>org.junit.jupiter</groupId>
 		    <artifactId>junit-jupiter-api</artifactId>
@@ -625,7 +630,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <configuration>
-                    <!-- Escludo dal javadoc le classi generate dal sips tool perchè non 
+					<!-- Escludo dal javadoc le classi generate dal sips tool perchè non 
                     sono in UTF-8 e la generazione durante il release:perform restituisce un 
                     errore -->
                     <excludePackageNames>it.eng.dpi.slite.*:it.eng.sacerasi.*</excludePackageNames>
@@ -672,7 +677,6 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <executions>
                     <execution>
-                        <?m2e execute onConfiguration,onIncremental?>
                         <id>generate-slite-sources</id>
                         <phase>generate-sources</phase>
                         <goals>
@@ -697,7 +701,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <configuration>
-                    <!-- Esclusione dai javadoc delle classi generate da xmlbeans -->
+					<!-- Esclusione dai javadoc delle classi generate da xmlbeans -->
                     <excludePackageNames>it.eng.dpi.slite.*:it.eng.sacerasi.*</excludePackageNames>
                 </configuration>
             </plugin>

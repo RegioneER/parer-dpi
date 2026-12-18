@@ -35,21 +35,21 @@
 
     <bean name="paginator" class="it.eng.dpi.paginator.PaginatorImpl"/>
     <bean name="/View.html" class="it.eng.spagoLite.actions.RedirectAction"
-              scope="prototype" />
+               scope="request" />
     <!-- aggiunto mapping "/" per definire la default page -->
-    <bean name="/" class="it.eng.dpi.web.action.HomeAction" scope="prototype" />	
+    <bean name="/" class="it.eng.dpi.web.action.HomeAction"  scope="request" />	
     <bean name="/Login.html" class="it.eng.spagoLite.actions.security.LoginAction"
-              scope="prototype" />
+               scope="request" />
     <bean name="/Logout.html" class="it.eng.spagoLite.actions.security.LogoutAction"
-              scope="prototype" />
+               scope="request" />
     <bean name="/SceltaOrganizzazione.html" class="it.eng.dpi.web.action.SceltaOrganizzazioneAction"
-              scope="prototype" />
+               scope="request" />
     <bean name="/Home.html" class="it.eng.dpi.web.action.HomeAction"
-              scope="prototype" />
+               scope="request" />
     <bean name="/Monitoraggio.html" class="it.eng.dpi.web.action.MonitoraggioAction"
-              scope="prototype" />
+               scope="request" />
     <bean name="/AmministrazioneSistema.html" class="it.eng.dpi.web.action.AmministrazioneSistemaAction"
-              scope="prototype" />
+               scope="request" />
 
     <bean id="viewResolver"
               class="org.springframework.web.servlet.view.InternalResourceViewResolver">
